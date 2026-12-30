@@ -1,0 +1,30 @@
+namespace blood_core;
+
+@export("bl_ram")
+pub fn ram(total: i32) -> i32 {
+    if total < 4096 { return 1024 }
+    if total < 8192 { return 2048 }
+    if total < 16384 { return 4096 }
+    6144
+}
+
+@export("bl_valid")
+pub fn valid(memory: i32, width: i32, height: i32) -> bool {
+    memory >= 512 && memory <= 65536 && width >= 640 && width <= 7680 && height >= 360 && height <= 4320
+}
+
+pub fn main() -> u8 { if valid(ram(4096), 640, 360) && grid(2) == 192 && compatible(1, 1, true) { return 0 }; 1 }
+
+@export("bl_grid")
+pub fn grid(profile: i32) -> i32 {
+    if profile == 0 { return 64 }
+    if profile == 1 { return 128 }
+    if profile == 2 { return 192 }
+    if profile == 3 { return 96 }
+    256
+}
+
+@export("bl_compatible")
+pub fn compatible(required_loader: i32, current: i32, same_version: bool) -> bool {
+    same_version && (required_loader == 0 || required_loader == current)
+}

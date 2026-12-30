@@ -1,0 +1,6 @@
+Package {
+ name: "blood_core"
+ src: "src"
+ caps: []
+ ffi: Ffi { symbols: ["bl_*"] }
+}

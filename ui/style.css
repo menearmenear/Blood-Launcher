@@ -1,0 +1,57 @@
+*{box-sizing:border-box} :root{--accent:#d90429;--round:16px;--glass:.78;color-scheme:dark;font:14px 'Segoe UI',sans-serif;color:#f5f5f7}
+body{background:#08080b;margin:0;overflow:hidden}#fluid{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header,footer,.row,.pywebview-drag-region,button{display:flex;align-items:center}
+header,footer{background:#0b0b0ff2;height:54px;border-bottom:1px solid #ffffff10}
+.pywebview-drag-region{flex:1;height:100%;padding-left:24px;letter-spacing:3px;font-weight:900;gap:9px}
+.pywebview-drag-region span{color:#92929f;font-size:11px}
+header button{background:none;font-size:16px;padding:12px 17px}
+footer{height:41px;padding:0 22px;gap:12px;color:#b9bac4;font-size:.86rem;border-top:1px solid #ffffff12}
+footer button{margin-left:auto;background:none}#status{max-width:65%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dot,.hot{color:color-mix(in srgb,var(--accent),white 24%)}progress{accent-color:var(--accent)}
+#shell{height:calc(100vh - 95px);display:flex}aside{width:207px;flex-shrink:0;padding:15px 12px;display:flex;flex-direction:column;background:#0c0c11ef;border-right:1px solid #ffffff10}
+nav,main{overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff20 transparent}
+button,input,select{color:inherit;font:inherit;border:none;border-radius:calc(var(--round)*.6);padding:11px 15px;background:#ffffff0e}
+button{cursor:pointer;gap:10px;justify-content:center;font-weight:600;transition:.2s}
+button:hover{background-color:#ffffff1c;transform:translateY(-1px)}
+button:focus-visible{outline:2px solid white}button:disabled{opacity:.55;cursor:wait}
+nav button,#user{width:100%;justify-content:start;background:none;color:#aaaab7;padding:10px 13px;margin-bottom:3px;font-weight:500}
+nav button.active{background:color-mix(in srgb,var(--accent) 17%,transparent);color:#fff;box-shadow:inset 3px 0 var(--accent)}
+nav svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}.active svg{color:var(--accent)}
+nav small{display:block;margin:18px 14px 8px;color:#82828f}#user{margin-top:auto;border-top:1px solid #ffffff14;padding-top:17px;color:#fff}
+main{flex:1;padding:26px clamp(22px,3.3vw,60px) 55px;min-width:0}
+main>section{max-width:1320px;margin:auto;animation:rise .32s ease-out}
+@keyframes rise{from{opacity:.5;transform:translateY(7px)}}
+h1,h2,h3,p{margin:0}h1{font-size:2rem;letter-spacing:-1px}h2{font-size:1.25rem}h3{font-size:1.07rem}
+p,label,.muted{color:#aaaab6;line-height:1.6}small{font-size:.72rem;letter-spacing:1.8px;font-weight:700;text-transform:uppercase}
+.row{gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}.grow{flex:1;min-width:0}.stack{display:grid;gap:16px}.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.panel,.hero{border-radius:var(--round);background:rgba(19,19,26,var(--glass));border:1px solid #ffffff13;padding:20px;overflow:hidden;backdrop-filter:blur(14px)}
+.hero{position:relative;isolation:isolate;min-height:clamp(275px,40vh,490px);display:flex;align-items:end;padding:34px;background:#130e18;margin:6px 0}
+.hero canvas,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated}
+.hero:after{content:'';background:linear-gradient(90deg,#090911ef,transparent 76%),linear-gradient(0deg,#090911c9,transparent 58%)}
+.hero h1{font-size:clamp(38px,4.6vw,78px);letter-spacing:-2px;font-weight:850;line-height:1.14;margin:10px 0;overflow-wrap:anywhere}
+.hero p{color:#dddde5}.hero .row{margin-top:26px}
+.primary{background:var(--accent);color:white;padding:12px 24px;box-shadow:0 8px 35px color-mix(in srgb,var(--accent) 26%,transparent)}
+.primary:hover{background:color-mix(in srgb,var(--accent),white 12%);transform:translateY(-2px)}
+.play{min-width:176px;font-size:1.1rem;padding:16px 30px;text-transform:uppercase;letter-spacing:2px}
+.value{font-size:1.7rem;font-weight:650;margin-top:7px}.tile{background:#ffffff09;border:1px solid #ffffff0d;flex-direction:column;align-items:start;text-align:left;padding:17px;overflow-wrap:anywhere}
+.selected{border-color:var(--accent)}.tile:hover{background:#ffffff14}
+input,select{background:#09090ec9;max-width:100%;border:1px solid #ffffff1a;accent-color:var(--accent)}
+label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:5px}input[type=color]{padding:4px;height:40px}input[type=range]{padding:0}
+pre{background:#07070bc9;border-radius:12px;font:12px/1.7 Consolas;padding:18px;overflow:auto;height:43vh;white-space:pre-wrap;overflow-wrap:anywhere}
+img{width:100%;border-radius:10px}strong{overflow-wrap:anywhere}.compact aside{width:65px}.compact nav span,.compact nav small,.compact #user span{display:none}.compact nav button{padding:12px 10px}
+.still *{transition:none!important;animation:none!important}.still #fluid{display:none}
+@media(max-height:750px){nav button{padding:7px 12px}nav small{margin-top:9px}main{padding-top:18px}}
+.preview #shell,.preview footer,.preview header{visibility:hidden}.preview #exitPreview{display:block}#exitPreview{display:none;position:fixed;right:22px;top:22px;background:#111118c9}.hero{min-height:clamp(250px,36vh,440px)}
+#wet{position:fixed;inset:0;z-index:999;pointer-events:none;width:100%;height:100%}
+.tile{backdrop-filter:blur(16px);background:rgba(17,16,23,var(--glass))}
+.play{position:relative;isolation:isolate;overflow:hidden;border-top:1px solid #ffbfbbb0;background:linear-gradient(160deg,color-mix(in srgb,var(--accent),white 9%),var(--accent) 45%,color-mix(in srgb,var(--accent),black 48%));box-shadow:inset 0 -2px 6px #34000070,0 8px 36px #d3042966}
+.play:after,.play:before{content:'';position:absolute;z-index:-1;left:-15%;bottom:72%;width:130%;aspect-ratio:1;border-radius:40% 48%;animation:tide 10s linear infinite;background:#ffffff14;border:1px solid #ffb5af77}
+.play:before{animation-duration:6s;animation-direction:reverse;bottom:78%;background:#4b00061f}
+.play:hover:after{bottom:45%;transition:bottom .6s}
+@keyframes tide{to{transform:rotate(360deg)}}
+nav button.active{position:relative;overflow:hidden}
+nav button.active:after{position:absolute;content:'';inset:0;background:linear-gradient(93deg,var(--accent),transparent);animation:wipe .56s both}
+@keyframes wipe{from{transform:translateX(-85%);opacity:.85}to{transform:translateX(80%);opacity:0}}
+.hero canvas{transition:transform 1s ease-out}
+.hero:hover canvas{transform:scale(1.045)}
+.preview #wet{visibility:hidden}

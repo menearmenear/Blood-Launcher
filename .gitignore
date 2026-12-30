@@ -1,0 +1,10 @@
+__pycache__/
+*.dll
+*.exe
+*.obj
+*.lib
+.blood/
+smoke-data/
+dist/
+build/
+*.zip
